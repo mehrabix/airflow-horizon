@@ -22,6 +22,11 @@ dags/
 - DAG `params` mirror each task's `main()` function arguments, including
   required/optional flags, types, defaults and descriptions.
 
+The Argo Workflows equivalent of these 141 workflows lives in
+[`argo-horizon-workflows`](https://github.com/mehrabix/argo-horizon-workflows)
+and is deployed from Git by
+[`argo-workflows-keycloak-totp`](https://github.com/mehrabix/argo-workflows-keycloak-totp).
+
 ## Airflow connection
 
 Tasks that call the Horizon REST API read the Airflow Connection
@@ -54,3 +59,10 @@ chart `dags.gitSync` feature to pull this repository:
 
 Git-sync writes the checkout under `/opt/airflow/dags/repo`, and Airflow's
 `dags_folder` points at `/opt/airflow/dags/repo/dags`.
+
+## Related repositories
+
+- [`airflow-totp-k8s`](https://github.com/mehrabix/airflow-totp-k8s) — Kubernetes Airflow deployment (TOTP, DagSmith, git-sync) that pulls this repository.
+- [`airflow-totp`](https://github.com/mehrabix/airflow-totp) — local Docker Compose Airflow with TOTP + DagSmith.
+- [`argo-horizon-workflows`](https://github.com/mehrabix/argo-horizon-workflows) — the same 141 Horizon workflows as Argo `WorkflowTemplate`s.
+- [`argo-workflows-keycloak-totp`](https://github.com/mehrabix/argo-workflows-keycloak-totp) — Argo Workflows + Keycloak TOTP deployment that git-syncs `argo-horizon-workflows`.
